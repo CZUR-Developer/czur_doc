@@ -1,0 +1,1 @@
+"""Document inference architectures."""

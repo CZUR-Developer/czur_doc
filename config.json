@@ -1,0 +1,381 @@
+{
+  "version": "0.1.0",
+  "schema": 3,
+  "weight_format": "safetensors",
+  "blur_uv": true,
+  "classification": {
+    "labels": [
+      "0_A白色图像",
+      "1_B渐变色票据和纯色纸张",
+      "2_B证件和荣誉证书",
+      "3_C全彩",
+      "4_AC半彩",
+      "5_C非文档全彩",
+      "6_AD白亮"
+    ],
+    "class_to_mode": [
+      "background",
+      "certificate",
+      "certificate",
+      "enhance",
+      "enhance",
+      "enhance",
+      "enhance"
+    ]
+  },
+  "models": {
+    "stage1": {
+      "model_config": {
+        "shared_widths": [
+          48,
+          96,
+          160,
+          224
+        ],
+        "shared_mid": 64
+      },
+      "uv_config": {
+        "input_size": 512,
+        "uv_size": 128,
+        "backbone_name": "convnextv2_tiny",
+        "backbone_dims": [
+          68,
+          136,
+          272,
+          544
+        ],
+        "backbone_depths": [
+          3,
+          3,
+          9,
+          3
+        ],
+        "unet_channels": [
+          96,
+          192,
+          384,
+          384
+        ],
+        "encoder_token_dim": 768,
+        "decoder_embed_dim": 512,
+        "decoder_depth": 2,
+        "decoder_num_heads": 16,
+        "patch_size": 16,
+        "normalize_input": true,
+        "decoder_local_kernel": 3,
+        "decoder_document_token": false
+      }
+    },
+    "r1": {
+      "model_config": {
+        "widths": [
+          32,
+          64,
+          128,
+          256,
+          384,
+          512
+        ],
+        "encoder_depths": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          4
+        ],
+        "decoder_depths": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "mode_slots": 30,
+        "mode_dim": 64,
+        "experts": 4,
+        "top_k": 2,
+        "router_input": "feature_mode",
+        "residual_base": "embedding"
+      }
+    },
+    "crop": {
+      "graph": {
+        "nc": 1,
+        "kpt_shape": [
+          4,
+          3
+        ],
+        "scales": {
+          "s": [
+            0.33,
+            0.5,
+            1024
+          ]
+        },
+        "backbone": [
+          [
+            -1,
+            1,
+            "Conv",
+            [
+              64,
+              3,
+              2
+            ]
+          ],
+          [
+            -1,
+            1,
+            "Conv",
+            [
+              128,
+              3,
+              2
+            ]
+          ],
+          [
+            -1,
+            3,
+            "C2f",
+            [
+              128,
+              true
+            ]
+          ],
+          [
+            -1,
+            1,
+            "Conv",
+            [
+              256,
+              3,
+              2
+            ]
+          ],
+          [
+            -1,
+            6,
+            "C2f",
+            [
+              256,
+              true
+            ]
+          ],
+          [
+            -1,
+            1,
+            "SCDown",
+            [
+              512,
+              3,
+              2
+            ]
+          ],
+          [
+            -1,
+            6,
+            "C2f",
+            [
+              512,
+              true
+            ]
+          ],
+          [
+            -1,
+            1,
+            "SCDown",
+            [
+              1024,
+              3,
+              2
+            ]
+          ],
+          [
+            -1,
+            3,
+            "C2fCIB",
+            [
+              1024,
+              true,
+              true
+            ]
+          ],
+          [
+            -1,
+            1,
+            "SPPF",
+            [
+              1024,
+              5
+            ]
+          ],
+          [
+            -1,
+            1,
+            "PSA",
+            [
+              1024
+            ]
+          ]
+        ],
+        "head": [
+          [
+            -1,
+            1,
+            "nn.Upsample",
+            [
+              "None",
+              2,
+              "nearest"
+            ]
+          ],
+          [
+            [
+              -1,
+              6
+            ],
+            1,
+            "Concat",
+            [
+              1
+            ]
+          ],
+          [
+            -1,
+            3,
+            "C2f",
+            [
+              512
+            ]
+          ],
+          [
+            -1,
+            1,
+            "nn.Upsample",
+            [
+              "None",
+              2,
+              "nearest"
+            ]
+          ],
+          [
+            [
+              -1,
+              4
+            ],
+            1,
+            "Concat",
+            [
+              1
+            ]
+          ],
+          [
+            -1,
+            3,
+            "C2f",
+            [
+              256
+            ]
+          ],
+          [
+            -1,
+            1,
+            "Conv",
+            [
+              256,
+              3,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              13
+            ],
+            1,
+            "Concat",
+            [
+              1
+            ]
+          ],
+          [
+            -1,
+            3,
+            "C2f",
+            [
+              512
+            ]
+          ],
+          [
+            -1,
+            1,
+            "SCDown",
+            [
+              512,
+              3,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              10
+            ],
+            1,
+            "Concat",
+            [
+              1
+            ]
+          ],
+          [
+            -1,
+            3,
+            "C2fCIB",
+            [
+              1024,
+              true,
+              true
+            ]
+          ],
+          [
+            [
+              16,
+              19,
+              22
+            ],
+            1,
+            "v10Pose",
+            [
+              "nc",
+              "kpt_shape"
+            ]
+          ]
+        ],
+        "scale": "s"
+      },
+      "strides": [
+        8.0,
+        16.0,
+        32.0
+      ],
+      "batch_norm_eps": 0.001,
+      "fuse_for_inference": true,
+      "inference_head": "one2one_only"
+    }
+  },
+  "weights": {
+    "stage1": {
+      "path": "weights/stage1.safetensors",
+      "sha256": "4f61a3b31d1948538048d874cc3163c565da0361f58d3819bd7d25b8c4535b48"
+    },
+    "r1": {
+      "path": "weights/stage2.safetensors",
+      "sha256": "ceb9f50ceeefe2c4836cbd617136b542b662a7ee393d2aa8f7196950ed26207f"
+    },
+    "crop": {
+      "path": "weights/crop.safetensors",
+      "sha256": "313d0c6dcb1864b427007b557fa24dd807843e81286057b01db14addf72d97da"
+    }
+  }
+}
