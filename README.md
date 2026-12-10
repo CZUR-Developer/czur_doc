@@ -4,6 +4,9 @@
 <p align="center">Document preprocessing for downstream OCR, reading and retention.</p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.14922">
+    <img src="https://img.shields.io/badge/arXiv-2612.14922-B31B1B" alt="arXiv:2612.14922">
+  </a>
   <a href="https://github.com/CZUR-Developer/czur_doc/">
     <img src="https://img.shields.io/badge/GitHub-CZUR--Developer-181717?logo=github&amp;logoColor=white" alt="GitHub">
   </a>
@@ -18,7 +21,7 @@
   </a>
 </p>
 
-<p align="center">📝 <strong>Technical Report: Soon</strong></p>
+<p align="center">📝 <a href="https://arxiv.org/abs/2612.14922"><strong>Technical Report · arXiv:2612.14922</strong></a></p>
 
 <p align="center"><a href="https://c.czur.com/m/a/3SaFJbLeWk">Support on CZUR Image+ Software: Soon</a></p>
 
@@ -32,7 +35,7 @@ CzurDoc is a two-stage multitask pipeline. **DocPriorNet** jointly estimates pag
 - **Choose the rendering intent.** Use automatic selection or request general enhancement, certificate/receipt rendering, background removal, photo restoration or original-color rendering.
 - **Inspect each step.** Export detection overlays, projected UV grids, illumination, masks and an HTML preview. Finger repair is optional.
 
-This repository provides the **Small** inference model. The accompanying technical report is coming soon. CPU and CUDA are supported.
+This repository provides the **Small** inference model. The accompanying [technical report](https://arxiv.org/abs/2612.14922) is available on arXiv. CPU and CUDA are supported.
 
 [OCR results](#ocr-improvement) · [Pipeline examples](#from-capture-to-restored-page) · [Appearance comparison](#appearance-enhancement) · [Quick start](#quick-start)
 
@@ -42,7 +45,7 @@ On Wild-OmniDocBench, CzurDoc cropping and dewarping improve the overall scores 
 
 [![Overall OCR scores before and after CzurDoc cropping and dewarping](docs/assets/ocr_overview.png)](docs/assets/ocr_overview.png)
 
-*The top and bottom panels use OmniDocBench v1.6 and v1.5 evaluation protocols, respectively. Read each protocol separately; detailed scores and evaluation settings will accompany the forthcoming technical report.*
+*The top and bottom panels use OmniDocBench v1.6 and v1.5 evaluation protocols, respectively. Read each protocol separately; detailed scores and evaluation settings are provided in the [technical report](https://arxiv.org/abs/2612.14922).*
 
 ## From capture to restored page
 
@@ -182,7 +185,23 @@ CLI runs and Python calls with `visualize=True` save the final image, requested 
 
 ## Report and future versions
 
-**Technical Report: Soon.** An arXiv link will be added here when available. We welcome suggestions and failure cases through the project repositories. Future work will broaden evaluation and application coverage, and may include a smaller `czur_doc_tiny` model aimed at edge deployment.
+**Technical report: [arXiv:2612.14922](https://arxiv.org/abs/2612.14922).** We welcome suggestions and failure cases through the project repositories. Future work will broaden evaluation and application coverage, and may include a smaller `czur_doc_tiny` model aimed at edge deployment.
+
+## Citation
+
+If CzurDoc is useful in your research or applications, please cite the technical report:
+
+```bibtex
+@misc{huang2026czurdoc,
+  title={CzurDoc: A Two-Stage Multitask Pipeline for Document Rectification and Mode-Conditioned Enhancement},
+  author={Tianyu Huang and Haowei Li and Kaikai Pang and Nannan Teng and Zhiwei Wang and Chunyu Xi and Kang Zhou and Baozhu Zou},
+  year={2026},
+  eprint={2612.14922},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.14922}
+}
+```
 
 ## License
 

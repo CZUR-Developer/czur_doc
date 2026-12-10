@@ -1,6 +1,6 @@
 # Architecture and inference
 
-[Home](../README.md) · Technical Report: Soon
+[Home](../README.md) · [Technical report: arXiv:2612.14922](https://arxiv.org/abs/2612.14922)
 
 ## Two stages after optional cropping
 
@@ -78,7 +78,7 @@ czur-doc --model CZUR-Research/czur_doc_small \
   --device cpu --max-side 1024 --mode none
 ```
 
-Pass `results/ocr_cpu/document.jpg.result/dewarp.jpg` to your OCR engine. This selects the same preprocessing stages as the report's OCR comparison; reproducing its scores also requires the benchmark inputs, recognizer settings and evaluator protocol, to be documented in the forthcoming technical report.
+Pass `results/ocr_cpu/document.jpg.result/dewarp.jpg` to your OCR engine. This selects the same preprocessing stages as the report's OCR comparison; reproducing its scores also requires the benchmark inputs, recognizer settings and evaluator protocol, as documented in the [technical report](https://arxiv.org/abs/2612.14922).
 
 ### Appearance only on a flat page
 
@@ -177,4 +177,4 @@ With visualization enabled, intermediate arrays and source-frame priors are also
 
 ## Evaluation scope
 
-The homepage OCR figure evaluates cropping and dewarping without appearance enhancement, under two separately reported evaluator protocols. The RealDAE figure shows selected qualitative enhancement comparisons. Settings and references will accompany the forthcoming technical report.
+The homepage OCR figure evaluates cropping and dewarping without appearance enhancement, under two separately reported evaluator protocols. The RealDAE figure shows selected qualitative enhancement comparisons. Settings and references are provided in the [technical report](https://arxiv.org/abs/2612.14922).

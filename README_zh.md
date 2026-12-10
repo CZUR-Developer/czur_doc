@@ -3,6 +3,9 @@
 <p align="center">面向下游 OCR、阅读与留存的文档影像预处理。</p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.14922">
+    <img src="https://img.shields.io/badge/arXiv-2612.14922-B31B1B" alt="arXiv:2612.14922">
+  </a>
   <a href="https://github.com/CZUR-Developer/czur_doc/">
     <img src="https://img.shields.io/badge/GitHub-CZUR--Developer-181717?logo=github&amp;logoColor=white" alt="GitHub">
   </a>
@@ -17,7 +20,7 @@
   </a>
 </p>
 
-<p align="center">📝 <strong>Technical Report: Soon</strong></p>
+<p align="center">📝 <a href="https://arxiv.org/abs/2612.14922"><strong>技术报告 · arXiv:2612.14922</strong></a></p>
 
 <p align="center"><a href="https://c.czur.com/m/a/3SaFJbLeWk">CZUR Image+ 软件支持：即将上线</a></p>
 
@@ -31,7 +34,7 @@ CzurDoc 是两阶段多任务文档处理流水线。**DocPriorNet** 在 512 × 
 - **按用途选择外观：** 支持自动选择，也可指定普通增强、证件票据、去底色、照片和原色模式。
 - **逐步检查处理结果：** 导出检测框、原图 UV 网格、光照、掩膜和 HTML 预览；手指修复可选开启。
 
-本仓库提供 **Small** 版本推理，配套技术报告即将发布。
+本仓库提供 **Small** 版本推理，配套[技术报告已在 arXiv 发布](https://arxiv.org/abs/2612.14922)。
 
 [OCR 提升](#ocr-提升) · [完整流水线](#从拍摄图到最终页面) · [外观增强对比](#外观增强对比) · [快速开始](#快速开始)
 
@@ -41,7 +44,7 @@ CzurDoc 是两阶段多任务文档处理流水线。**DocPriorNet** 在 512 × 
 
 [![CzurDoc 裁剪展平前后的 OCR 总体分数](docs/assets/ocr_overview.png)](docs/assets/ocr_overview.png)
 
-*上、下两组分别使用 OmniDocBench v1.6 与 v1.5 评测协议。两种协议分别解读；详细数字和评测设置将随技术报告发布。*
+*上、下两组分别使用 OmniDocBench v1.6 与 v1.5 评测协议。两种协议分别解读；详细数字和评测设置见[技术报告](https://arxiv.org/abs/2612.14922)。*
 
 ## 从拍摄图到最终页面
 
@@ -181,7 +184,23 @@ CLI 调用和开启 `visualize=True` 的 Python 调用保存最终图、指定�
 
 ## 技术报告与后续版本
 
-**Technical Report: Soon。** 后续将在此补充 arXiv 链接。欢迎通过项目仓库反馈建议与失败案例。后续将扩展评测和应用覆盖，未来也可能发布更小、更适合端侧部署的 `czur_doc_tiny`。
+**技术报告：[arXiv:2612.14922](https://arxiv.org/abs/2612.14922)。**欢迎通过项目仓库反馈建议与失败案例。后续将扩展评测和应用覆盖，未来也可能发布更小、更适合端侧部署的 `czur_doc_tiny`。
+
+## 引用
+
+如果本项目对你的研究或应用有帮助，欢迎引用技术报告：
+
+```bibtex
+@misc{huang2026czurdoc,
+  title={CzurDoc: A Two-Stage Multitask Pipeline for Document Rectification and Mode-Conditioned Enhancement},
+  author={Tianyu Huang and Haowei Li and Kaikai Pang and Nannan Teng and Zhiwei Wang and Chunyu Xi and Kang Zhou and Baozhu Zou},
+  year={2026},
+  eprint={2612.14922},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.14922}
+}
+```
 
 ## 许可
 
