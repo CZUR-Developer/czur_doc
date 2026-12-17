@@ -183,6 +183,9 @@ Stage2 processes the rectified image and merged repair regions. Use `--mode none
 
 CLI runs and Python calls with `visualize=True` save the final image, requested filter outputs, detection overlays, source-projected UV grids, illumination and masks, class probabilities, JSON results and per-image HTML previews. The [inference guide](docs/INFERENCE.md#saved-results) lists the main filenames.
 
+## OCR Bench
+see [bench](./bench/README.md)
+
 ## Report and future versions
 
 **Technical report: [arXiv:2612.14922](https://arxiv.org/abs/2612.14922).** We welcome suggestions and failure cases through the project repositories. Future work will broaden evaluation and application coverage, and may include a smaller `czur_doc_tiny` model aimed at edge deployment.
